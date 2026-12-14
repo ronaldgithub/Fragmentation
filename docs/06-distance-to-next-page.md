@@ -20,13 +20,9 @@ measures scattering directly. After it you can:
 the file?* Lesson 02 showed it is a yes/no question. Here are three pages that all get the
 same answer, "no":
 
-```text
- file:   ... [ p99 ][ p100 ][ p101 ] ..................... [ p92,708 ] ...
+[![Figure 6.1: Same “no”, very different distance](figures/06-distance-to-next-page_fig_1.svg)](figures/06-distance-to-next-page_fig_1.html)
 
- page 100, next page = 99        distance 1        "no"  -> out of order
- page 100, next page = 102       distance 2        "no"  -> out of order
- page 100, next page = 92,708    distance 92,608   "no"  -> out of order
-```
+*Figure 6.1: Same “no”, very different distance.* [Open the drawing](figures/06-distance-to-next-page_fig_1.html)
 
 All three count the same in the percentage. For read-ahead they're completely different:
 the first two are inside the same 512 KB read, the last one is about 700 MB away.
@@ -36,13 +32,9 @@ the first two are inside the same 512 KB read, the last one is about 700 MB away
 The biggest read SQL Server issues for a scan is 512 KB = **64 pages**. So for each page we
 ask: is its next page within 64 pages, before or after? If yes, both can be in one read.
 
-```text
-             <---------- 64 pages ----------> <---------- 64 pages ---------->
- file:  ... [                                ][ p ][                          ] ...
-                                               ^
-                                 a next page anywhere in here can be in the
-                                 same read as p. Outside of it: a new read.
-```
+[![Figure 6.2: The 64-page reach of one read](figures/06-distance-to-next-page_fig_2.svg)](figures/06-distance-to-next-page_fig_2.html)
+
+*Figure 6.2: The 64-page reach of one read.* [Open the drawing](figures/06-distance-to-next-page_fig_2.html)
 
 This is a simplification. Read-ahead works on groups of upcoming pages, not on pairs. But
 it's a good, simple yardstick, and as you'll see it lines up with the reads in lesson 05.
@@ -132,13 +124,9 @@ average, the next page is 92,608 pages × 8 KB ≈ **700 MB** away.
 
 Now put the three numbers next to each other:
 
-```text
-                logical frag    avg distance    reads from disk (lesson 05)
- clean               0%               1              2,086
- out_of_order      100%               1              2,090   <- same as clean
- empty_space         0%               1              3,028   <- more pages
- random_order       99%          92,608             29,133   <- 14x
-```
+[![Figure 6.3: Three numbers side by side](figures/06-distance-to-next-page_fig_3.svg)](figures/06-distance-to-next-page_fig_3.html)
+
+*Figure 6.3: Three numbers side by side.* [Open the drawing](figures/06-distance-to-next-page_fig_3.html)
 
 Logical fragmentation lines up with nothing. Distance explains `random_order`. Page count
 (density) explains `empty_space`. Those two, **distance and density**, are what we will

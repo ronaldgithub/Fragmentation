@@ -14,18 +14,9 @@ course it lives in `master`. After this lesson you can:
 
 ## Drawing: how a run of IndexOptimize ends up in the log
 
-```text
- SQL Agent job "IndexOptimize - USER_DATABASES"
-        |
-        v
- master.dbo.IndexOptimize            for every index:
-        |                              1. sys.dm_db_index_physical_stats (LIMITED)
-        |                              2. decide: nothing / reorganize / rebuild
-        |                              3. if something: run it via dbo.CommandExecute
-        v
- master.dbo.CommandExecute  -------->  master.dbo.CommandLog
-                                       one row per command it RAN
-```
+[![Figure 11.1: How IndexOptimize ends up in CommandLog](figures/11-commandlog-basics_fig_1.svg)](figures/11-commandlog-basics_fig_1.html)
+
+*Figure 11.1: How IndexOptimize ends up in CommandLog.* [Open the drawing](figures/11-commandlog-basics_fig_1.html)
 
 Note **"per command it ran"**: an index that IndexOptimize decided to leave alone gets
 **no row at all**. `empty_space` (0% fragmented) never shows up in the log.

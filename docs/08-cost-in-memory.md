@@ -19,15 +19,9 @@ memory. After this lesson you can:
 When SQL Server reads a page from disk, it keeps a copy of the **whole 8 KB page** in the
 buffer pool. Empty space on the page comes along and takes up memory too.
 
-```text
- buffer pool (memory)
- +----------------------------------------------------------------+
- | clean          [###][###][###][###][###][###]       1,022 MB   |
- | empty_space    [## ][## ][## ][## ][## ][## ][## ]  1,477 MB   |
- |                    ^ the free space is cached too                |
- | other tables   [###][###][###] ...                              |
- +----------------------------------------------------------------+
-```
+[![Figure 8.1: The buffer pool holds whole pages](figures/08-cost-in-memory_fig_1.svg)](figures/08-cost-in-memory_fig_1.html)
+
+*Figure 8.1: The buffer pool holds whole pages.* [Open the drawing](figures/08-cost-in-memory_fig_1.html)
 
 Memory is limited. Every MB that caches free space is a MB that can't cache some other
 table. When memory runs short, SQL Server must throw pages out, and read them from disk
@@ -92,20 +86,17 @@ Read it table by table:
   "next address, next address". A page chain that jumps all over the buffer pool is harder
   on those caches than one that moves through memory in sequence.
 
-```text
- memory, in order:      [p1][p2][p3][p4][p5] ...       CPU: "I see where this is going"
- memory, scattered:     [p7] ... [p2] ...... [p9] ...  CPU: "where to now?"
-```
+[![Figure 8.2: Walking memory in order vs scattered](figures/08-cost-in-memory_fig_2.svg)](figures/08-cost-in-memory_fig_2.html)
+
+*Figure 8.2: Walking memory in order vs scattered.* [Open the drawing](figures/08-cost-in-memory_fig_2.html)
 
 The size of this effect depends a lot on the CPU. Measure it on your own hardware.
 
 ## The bigger picture
 
-```text
-                        from disk (05)            in memory (08)
- page order (scatter)   big cost: 14x reads       small cost: CPU, ~70% slower here
- empty space (density)  more reads (+45%)         more memory, all the time (+455 MB)
-```
+[![Figure 8.3: Where each kind of fragmentation costs you](figures/08-cost-in-memory_fig_3.svg)](figures/08-cost-in-memory_fig_3.html)
+
+*Figure 8.3: Where each kind of fragmentation costs you.* [Open the drawing](figures/08-cost-in-memory_fig_3.html)
 
 Page scattering hurts mostly when a big scan reads from disk in index order. Empty space
 hurts on disk **and** in memory, for every query and every hour the table is cached.

@@ -1,7 +1,8 @@
 # Fragmentation, Step by Step
 
 A course for junior DBAs, built on the demo scripts in this repo and the video
-[Fragmentation: What The DMV Says vs. What It Costs](https://www.youtube.com/watch?v=GRFTr1_AmFE).
+[Fragmentation: What The DMV Says vs. What It Costs](https://www.youtube.com/watch?v=GRFTr1_AmFE)
+by Erik Darling Data.
 
 By the end you will know:
 
@@ -49,6 +50,10 @@ By the end you will know:
 | 11 | [What Ola's CommandLog already records](11-commandlog-basics.md) | logging |
 | 12 | [`dbo.IndexAnalysis`: logging better index information](12-index-analysis-procedure.md) | logging |
 | 13 | [Reporting on CommandLog](13-reporting-on-commandlog.md) | logging |
+
+Every drawing in the lessons has a figure label, like *Figure 1.1*. Click a drawing to open
+it full size. Open [figures/index.html](figures/index.html) in a browser to see all 39 of
+them together.
 
 Lessons 11 to 13 need Ola Hallengren's
 [Maintenance Solution](https://ola.hallengren.com/) installed in `master`, and use the

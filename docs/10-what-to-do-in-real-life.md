@@ -23,34 +23,9 @@ Turn the demo results into decisions for your own servers. After this lesson you
 
 ## Drawing: a better way to decide
 
-```text
-                         +----------------------------+
- an index -------------> | big enough to matter?      |-- no --> leave it
-                         | (>= 1,000 pages, ~8 MB)    |
-                         +----------------------------+
-                                      | yes
-                                      v
-                         +----------------------------+
-                         | page density low, and not  |-- yes --> REBUILD or REORGANIZE
-                         | on purpose (fill factor)?  |           to get the space back
-                         +----------------------------+
-                                      | no
-                                      v
-                         +----------------------------+
-                         | big scans in index order,  |
-                         | often from disk?           |-- no --> leave it
-                         | (user_scans, range_scans)  |          (seeks don't care about
-                         +----------------------------+           page order)
-                                      | yes
-                                      v
-                         +----------------------------+
-                         | next pages far away?       |-- no --> leave it
-                         | (distance, not percentage) |          (out_of_order case)
-                         +----------------------------+
-                                      | yes
-                                      v
-                                   REBUILD
-```
+[![Figure 10.1: A better way to decide](figures/10-what-to-do-in-real-life_fig_1.svg)](figures/10-what-to-do-in-real-life_fig_1.html)
+
+*Figure 10.1: A better way to decide.* [Open the drawing](figures/10-what-to-do-in-real-life_fig_1.html)
 
 Why **seeks don't care**: a seek for one row goes root → intermediate → leaf, one page
 per level (lesson 01). It never follows the page chain, so it never notices where the next
@@ -59,26 +34,9 @@ Scattering costs you in **big scans**.
 
 ## Rebuild or reorganize?
 
-```text
- REBUILD: build a brand-new copy, then drop the old one
+[![Figure 10.2: Rebuild vs reorganize](figures/10-what-to-do-in-real-life_fig_2.svg)](figures/10-what-to-do-in-real-life_fig_2.html)
 
-   old: [7## ][2## ][9## ][4## ][1## ] ...
-   new:                                  [1###][2###][3###][4###] ...
-        full (at the fill factor), in order, in one run of the file
-        + statistics on the index are updated with a full scan
-        - needs free space for the copy, and a lot of log
-        - ONLINE = ON needs Enterprise (or Developer) Edition
-
- REORGANIZE: tidy up the pages the index already has, in place
-
-   before: [3## ][1## ][2## ][4## ]
-   after:  [1###][2###][3###][ free ]   rows compacted, pages swapped into order
-        + always online, can be stopped at any time without losing work
-        + little extra space
-        - single-threaded, can be slow on big, messy indexes
-        - can only use the pages it has: if those are scattered, it stays scattered-ish
-        - doesn't update statistics
-```
+*Figure 10.2: Rebuild vs reorganize.* [Open the drawing](figures/10-what-to-do-in-real-life_fig_2.html)
 
 Both fix **density**. A rebuild fixes **scattering** better, because it writes into new
 space in one go. Remember lesson 03: a parallel rebuild can scatter the new index into

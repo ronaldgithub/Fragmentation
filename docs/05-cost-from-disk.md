@@ -23,39 +23,18 @@ above the leaf), and issues reads for them before the query asks. When several o
 pages are **neighbours in the file**, it combines them into one big read, up to 64 pages
 (512 KB).
 
-```text
- the query:            reads pages from memory, one by one
-                       ^
- buffer pool:   [p1][p2][p3][p4] ... (already there, thanks to read-ahead)
-                                ^
- read-ahead:    "the next 64 pages are p65..p128, all neighbours:
-                 one 512 KB read please"
-                                ^
- disk:          [p65 ............................................ p128]
-```
+[![Figure 5.1: Read-ahead keeps the buffer pool ahead of the scan](figures/05-cost-from-disk_fig_1.svg)](figures/05-cost-from-disk_fig_1.html)
+
+*Figure 5.1: Read-ahead keeps the buffer pool ahead of the scan.* [Open the drawing](figures/05-cost-from-disk_fig_1.html)
 
 With a good layout, the query almost never has to wait: read-ahead keeps the buffer pool
 filled just in front of it.
 
 ## Drawing 2: the same idea for each table
 
-```text
- clean            [1][2][3][4][5][6][7][8] ...
-                  \____________________/
-                  one read of up to 64 pages (512 KB)
+[![Figure 5.2: How each table is read from disk](figures/05-cost-from-disk_fig_2.svg)](figures/05-cost-from-disk_fig_2.html)
 
- out_of_order     [8][7][6][5][4][3][2][1] ...
-                  \____________________/
-                  backwards, but still neighbours: one read of 512 KB
-
- empty_space      [1][2][3][4][5][6][7][8] ...    (2/3 full)
-                  \____________________/
-                  512 KB reads, but 45% more of them (more pages)
-
- random_order     [7] .... [2] ......... [9] .... [4] ...
-                   \_/      \_/           \_/      \_/
-                  the next page is somewhere else: lots of small reads
-```
+*Figure 5.2: How each table is read from disk.* [Open the drawing](figures/05-cost-from-disk_fig_2.html)
 
 Read-ahead doesn't care about **direction**. It looks at which pages are coming up, sorts
 out which ones sit together in the file, and reads each group in one go. A backwards run is
@@ -146,13 +125,9 @@ them had a problem.
 - `read_stall_ms` ≈ **19,000 ms**, for a scan that took ≈ 1,400 ms. That's not a mistake.
   It adds up the time of every read, and read-ahead keeps many reads going at the same time.
 
-  ```text
-  time --->
-  read 1   |=========|
-  read 2     |=========|
-  read 3       |=========|        stall = sum of all bars (large)
-  read 4         |=========|      elapsed = start to end  (small)
-  ```
+  [![Figure 5.3: Why read stall can be bigger than elapsed time](figures/05-cost-from-disk_fig_3.svg)](figures/05-cost-from-disk_fig_3.html)
+
+  *Figure 5.3: Why read stall can be bigger than elapsed time.* [Open the drawing](figures/05-cost-from-disk_fig_3.html)
 
 - `io_wait_ms` ≈ **25 ms**: the query itself hardly ever waited. Read-ahead kept up.
 

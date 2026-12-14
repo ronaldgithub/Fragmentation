@@ -35,25 +35,9 @@ page:
 Every "no" counts as an **out-of-order page**. The percentage is
 `out-of-order pages / all leaf pages × 100`.
 
-```text
- In order: the next page is the next page in the file
+[![Figure 2.1: Logical fragmentation is a yes or no per page](figures/02-two-kinds-of-fragmentation_fig_1.svg)](figures/02-two-kinds-of-fragmentation_fig_1.html)
 
- file:  [ 1 ][ 2 ][ 3 ][ 4 ][ 5 ]        the number is the page's
-           --> --> --> -->                 position in key order
- answer:  yes  yes  yes  yes             0% fragmented
-
-
- Out of order: the next page is somewhere else
-
- file position:   a    b    c    d    e
- file:          [ 1 ][ 3 ][ 5 ][ 2 ][ 4 ]
-
- key 1 (a) -> key 2 (d)   is d right after a?  no  (3 pages forward)
- key 2 (d) -> key 3 (b)   is b right after d?  no  (2 pages back)
- key 3 (b) -> key 4 (e)   is e right after b?  no  (3 pages forward)
- key 4 (e) -> key 5 (c)   is c right after e?  no  (2 pages back)
-                                             100% fragmented
-```
+*Figure 2.1: Logical fragmentation is a yes or no per page.* [Open the drawing](figures/02-two-kinds-of-fragmentation_fig_1.html)
 
 Notice what the question **doesn't** ask: *how far away* the next page is. A page whose
 next page sits one page back counts exactly the same as a page whose next page is a
@@ -65,16 +49,9 @@ Reported as `avg_page_space_used_in_percent`. It is the average of "how full is 
 page", over all leaf pages. People also call low density *physical* or *internal*
 fragmentation.
 
-```text
- Full pages (density ~97%)            Pages 2/3 full (density ~67%)
+[![Figure 2.2: Page density: same rows, more pages](figures/02-two-kinds-of-fragmentation_fig_2.svg)](figures/02-two-kinds-of-fragmentation_fig_2.html)
 
- +-------+ +-------+ +-------+        +-------+ +-------+ +-------+ +-------+
- |#######| |#######| |#######|        |       | |       | |       | |       |
- |#######| |#######| |#######|        |#######| |#######| |#######| |#######|
- |#######| |#######| |#######|        |#######| |#######| |#######| |#######|
- +-------+ +-------+ +-------+        +-------+ +-------+ +-------+ +-------+
-  3 pages for 69 rows                  4 pages for the same 69 rows (rounded)
-```
+*Figure 2.2: Page density: same rows, more pages.* [Open the drawing](figures/02-two-kinds-of-fragmentation_fig_2.html)
 
 Low density costs you **every time** the pages are used:
 
@@ -90,37 +67,17 @@ That's what **fill factor** is for. But unplanned empty space is pure cost.
 
 The setup script builds each table with the same 3 million rows. Only the page layout
 differs. Here's each table drawn as a strip of its file. The number is the page's position
-in key order, and `###` shows how full it is.
+in key order, and the blue fill shows how full it is.
 
-```text
- clean            [1###][2###][3###][4###][5###][6###]
-                    -->   -->   -->   -->   -->           full, in order
+[![Figure 2.3: The four demo tables, page by page](figures/02-two-kinds-of-fragmentation_fig_3.svg)](figures/02-two-kinds-of-fragmentation_fig_3.html)
 
- out_of_order     [6###][5###][4###][3###][2###][1###]
-                    <--   <--   <--   <--   <--           full, backwards
-
- empty_space      [1## ][2## ][3## ][4## ][5## ][6## ][7## ][8## ][9## ]
-                    -->   -->   -->   -->   -->   -->   -->   -->
-                                                          2/3 full, in order
-
- random_order     [7## ][2## ][9## ][4## ][1## ][8## ][3## ][6## ][5## ]
-                   ...the chain jumps all over the file...
-                                                          2/3 full, scattered
-```
+*Figure 2.3: The four demo tables, page by page.* [Open the drawing](figures/02-two-kinds-of-fragmentation_fig_3.html)
 
 And as a grid:
 
-```text
-                          pages in order?
-                     yes                    no
-                +-----------------------+-----------------------+
-   pages   yes  | clean                 | out_of_order          |
-   full?        | frag 0%,  density 97% | frag 100%, density 97%|
-                +-----------------------+-----------------------+
-           no   | empty_space           | random_order          |
-                | frag 0%,  density 67% | frag 99%,  density 67%|
-                +-----------------------+-----------------------+
-```
+[![Figure 2.4: The four demo tables in a 2 × 2 grid](figures/02-two-kinds-of-fragmentation_fig_4.svg)](figures/02-two-kinds-of-fragmentation_fig_4.html)
+
+*Figure 2.4: The four demo tables in a 2 × 2 grid.* [Open the drawing](figures/02-two-kinds-of-fragmentation_fig_4.html)
 
 Look at the two right-hand cells. **Both** are close to 100% fragmented, but they're very
 different:

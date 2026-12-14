@@ -20,16 +20,9 @@ this lesson.
 
 ## Step 1: one file per table
 
-```text
- FragmentationDemo
- +-- PRIMARY          FragmentationDemo.mdf          comments_source, scan_results
- +-- clean            FragmentationDemo_clean.ndf              dbo.clean
- +-- empty_space      FragmentationDemo_empty_space.ndf        dbo.empty_space
- +-- out_of_order     FragmentationDemo_out_of_order.ndf       dbo.out_of_order
- +-- random_order     FragmentationDemo_random_order.ndf       dbo.random_order
- +-- clean_page       FragmentationDemo_clean_page.ndf         dbo.clean_page
- +-- random_order_page FragmentationDemo_random_order_page.ndf dbo.random_order_page
-```
+[![Figure 3.1: One filegroup and one file per table](figures/03-how-the-setup-breaks-tables_fig_1.svg)](figures/03-how-the-setup-breaks-tables_fig_1.html)
+
+*Figure 3.1: One filegroup and one file per table.* [Open the drawing](figures/03-how-the-setup-breaks-tables_fig_1.html)
 
 On a real server you would never do this. Here it is a measuring trick.
 `sys.dm_io_virtual_file_stats` counts reads **per file**: how many reads, how many bytes,
@@ -49,11 +42,9 @@ ORDER BY cs.id;
 The rows arrive in key order, into an empty table. SQL Server fills page 1, then takes the
 next free page in the file and fills that, and so on.
 
-```text
- rows arrive:  1 2 3 ... 23 | 24 ... 46 | 47 ... 69 | ...
- file:        [ page 1   ][ page 2   ][ page 3   ][ ...
-                full         full         full
-```
+[![Figure 3.2: clean: a sorted insert into an empty table](figures/03-how-the-setup-breaks-tables_fig_2.svg)](figures/03-how-the-setup-breaks-tables_fig_2.html)
+
+*Figure 3.2: clean: a sorted insert into an empty table.* [Open the drawing](figures/03-how-the-setup-breaks-tables_fig_2.html)
 
 Full pages, each next page is the next page in the file. This is the best possible
 layout, and it is also what a **rebuild** produces (with the right settings, see step 5).
@@ -70,30 +61,9 @@ middle** of the index, on a page that's already full.
 
 What SQL Server does then is a **page split**:
 
-```text
- Before: page 40 is full, and row 21 must go on it (keys 10-32 live here)
+[![Figure 3.3: A page split, step by step](figures/03-how-the-setup-breaks-tables_fig_3.svg)](figures/03-how-the-setup-breaks-tables_fig_3.html)
 
- file:  ... [ p40: 10 11 12 ... 32 (full) ][ p41: 33 ... ] ...  [ free ]
-                                  next --> p41
-
- 1. SQL Server allocates a new page. It goes wherever there is free
-    space in the file, usually far away, at the end.
-
- file:  ... [ p40 ][ p41 ] ...................................... [ p900 ]
-
- 2. About half of the rows move to the new page, and row 21 is added.
-
-    p40:  10 11 ... 20 21       (about half full)
-    p900: 22 23 ... 32          (about half full)
-
- 3. The page chain is relinked: p40 -> p900 -> p41
-
- file:  ... [ p40 ][ p41 ] ...................................... [ p900 ]
-               |      ^                                              |  ^
-               +------|----------------------------------------------+  |
-                      +-------------------------------------------------+
-                 next page is now 860 pages away, and back again
-```
+*Figure 3.3: A page split, step by step.* [Open the drawing](figures/03-how-the-setup-breaks-tables_fig_3.html)
 
 One split costs you twice:
 
@@ -109,11 +79,9 @@ split, and full, just before the next one.) And the chain jumps all over the fil
 `NEWID()`, or any key whose values don't arrive in order: e-mail addresses, product codes,
 last names.
 
-```text
- increasing key (IDENTITY, date)     random key (NEWID(), names)
- new rows always go at the end       new rows go anywhere
- [###][###][###][###][##  ] <- new   [## ][## ][###][## ][# ]  <- splits everywhere
-```
+[![Figure 3.4: Increasing key vs random key](figures/03-how-the-setup-breaks-tables_fig_4.svg)](figures/03-how-the-setup-breaks-tables_fig_4.html)
+
+*Figure 3.4: Increasing key vs random key.* [Open the drawing](figures/03-how-the-setup-breaks-tables_fig_4.html)
 
 Inserting at the **end** of an index also allocates new pages, but it doesn't move half a
 page of rows around. SQL Server just starts a new, empty page. Those end-of-index
@@ -133,14 +101,9 @@ means as full as possible. 64 means "stop at about 64%, leave the rest free for 
 inserts". In practice the pages end up about 67% full here, because rows only fit in
 whole numbers.
 
-```text
- FILLFACTOR 100                       FILLFACTOR 64
- +-------+                            +-------+
- |#######|                            |       |   <- left free on purpose
- |#######|                            |#######|
- |#######|                            |#######|
- +-------+                            +-------+
-```
+[![Figure 3.5: FILLFACTOR leaves space free on purpose](figures/03-how-the-setup-breaks-tables_fig_5.svg)](figures/03-how-the-setup-breaks-tables_fig_5.html)
+
+*Figure 3.5: FILLFACTOR leaves space free on purpose.* [Open the drawing](figures/03-how-the-setup-breaks-tables_fig_5.html)
 
 The setup picked 64 so `empty_space` has **the same number of pages as `random_order`**.
 The two tables differ only in where those pages are: `empty_space` in order,
@@ -152,17 +115,9 @@ The setup comments mention a surprise from testing: a **parallel** rebuild left
 `empty_space` in about 7,700 separate chunks of the file, and the DMV still said 0%
 fragmented.
 
-```text
- MAXDOP 1: one thread writes the whole index, in key order
+[![Figure 3.6: A parallel rebuild interleaves the index](figures/03-how-the-setup-breaks-tables_fig_6.svg)](figures/03-how-the-setup-breaks-tables_fig_6.html)
 
- file: [ 1 ][ 2 ][ 3 ][ 4 ][ 5 ][ 6 ][ 7 ][ 8 ][ 9 ] ...
-
- MAXDOP 4: four threads each build a quarter of the key range,
-           and take turns getting space in the file
-
- file: [ A1 ][ B1 ][ C1 ][ D1 ][ A2 ][ B2 ][ C2 ][ D2 ] ...
-        thread A has keys 1-750,000, thread B 750,001-1,500,000, ...
-```
+*Figure 3.6: A parallel rebuild interleaves the index.* [Open the drawing](figures/03-how-the-setup-breaks-tables_fig_6.html)
 
 Inside each thread's piece, pages are in order. But the pieces are interleaved in the
 file, so the chain has to skip over the other threads' pages. Logical fragmentation is
@@ -173,24 +128,9 @@ more reason to measure *distance* (lesson 06) and not just trust the percentage.
 
 This is the classic way to wreck an index, and DBAs do it to themselves.
 
-```text
- 1. A spacer table fills the front of the file (140,000 pages of 8,000 bytes).
+[![Figure 3.7: How a shrink reverses an index](figures/03-how-the-setup-breaks-tables_fig_7.svg)](figures/03-how-the-setup-breaks-tables_fig_7.html)
 
-    file: [ spacer spacer spacer ... spacer ][ free ...                      ]
-
- 2. out_of_order is loaded, sorted, right behind it. Full pages, in order.
-
-    file: [ spacer ... spacer ][ 1 ][ 2 ][ 3 ] ... [ 130,634 ]
-
- 3. The spacer is dropped. The front of the file is now empty.
-
-    file: [ free ............ ][ 1 ][ 2 ][ 3 ] ... [ 130,634 ]
-
- 4. DBCC SHRINKFILE moves pages from the END of the file into the
-    first free spot at the FRONT, one page at a time, last page first.
-
-    file: [ 130,634 ][ 130,633 ][ 130,632 ] ... [ 2 ][ 1 ]    (file cut short)
-```
+*Figure 3.7: How a shrink reverses an index.* [Open the drawing](figures/03-how-the-setup-breaks-tables_fig_7.html)
 
 The pages are still full and still side by side. They're just in exactly **backwards**
 order: each page's next page is the page *before* it in the file. Every page counts as

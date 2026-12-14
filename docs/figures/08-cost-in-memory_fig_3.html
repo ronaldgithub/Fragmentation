@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 8.3: Where each kind of fragmentation costs you</title>
+<link rel="stylesheet" href="figure.css">
+</head>
+<body>
+<main>
+<nav class="top"><a href="../08-cost-in-memory.md">← Lesson 08: What it costs in memory</a><a href="index.html">All figures</a></nav>
+<p class="eyebrow">Figure 8.3</p>
+<h1>Where each kind of fragmentation costs you</h1>
+<p class="lede">Scattered pages hurt big scans from disk. Empty space hurts on disk and in memory, all the time.</p>
+<figure><svg viewBox="0 0 960 310" role="img" aria-label="Where each kind of fragmentation costs you" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-data"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-good"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-bad"/></marker><marker id="ahw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-warn"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hatch-bg"/><line x1="0" y1="0" x2="0" y2="8" class="hatch-ln"/></pattern></defs><text x="400" y="56" text-anchor="middle" class="h">from disk (lesson 05)</text><text x="740" y="56" text-anchor="middle" class="h">in memory (lesson 08)</text><text x="215" y="124" text-anchor="end" class="strong"><tspan x="215" dy="0">page order</tspan><tspan x="215" dy="18">(scattered pages)</tspan></text><text x="215" y="224" text-anchor="end" class="strong"><tspan x="215" dy="0">empty space</tspan><tspan x="215" dy="18">(page density)</tspan></text><rect x="234" y="74" width="332" height="92" rx="10" class="c-bad" /><text x="400" y="114" text-anchor="middle" class="c-bad-t strong">big cost</text><text x="400" y="138" text-anchor="middle" class="sm-ink">14× the reads, 2× the time</text><rect x="574" y="74" width="332" height="92" rx="10" class="c-warn" /><text x="740" y="114" text-anchor="middle" class="c-warn-t strong">small cost</text><text x="740" y="138" text-anchor="middle" class="sm-ink">some CPU, ~70% slower here</text><rect x="234" y="174" width="332" height="92" rx="10" class="c-warn" /><text x="400" y="214" text-anchor="middle" class="c-warn-t strong">more reads</text><text x="400" y="238" text-anchor="middle" class="sm-ink">+45% pages to read</text><rect x="574" y="174" width="332" height="92" rx="10" class="c-bad" /><text x="740" y="214" text-anchor="middle" class="c-bad-t strong">more memory, all the time</text><text x="740" y="238" text-anchor="middle" class="sm-ink">+455 MB in the buffer pool</text><text x="480" y="296" text-anchor="middle" class="sm strong">The usual maintenance job can&#x27;t see the bottom row: LIMITED mode doesn&#x27;t measure density.</text></svg></figure>
+<nav class="pager"><a href="08-cost-in-memory_fig_2.html">← Figure 8.2: Walking memory in order vs scattered</a><a class="next" href="09-page-compression_fig_1.html">Figure 9.1: Compression: more rows per page, same layout →</a></nav>
+</main>
+</body>
+</html>

@@ -78,6 +78,11 @@ elapsed time.
   number most maintenance jobs check doesn't see it.
 - Compression shrinks both problems but fixes neither.
 
+## Credits
+
+The demo and the video are by [Erik Darling Data](https://erikdarling.com/). The course
+and the logging procedure build on that work.
+
 ## License
 
 [MIT](LICENSE)

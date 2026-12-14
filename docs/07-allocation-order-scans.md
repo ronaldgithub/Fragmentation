@@ -19,22 +19,9 @@ this lesson you can:
 Every index has an **IAM page** (Index Allocation Map). It's a map of which extents in the
 file belong to that index. Not in key order: in **file order**.
 
-```text
- random_order in the file:
+[![Figure 7.1: Index order vs allocation order on random_order](figures/07-allocation-order-scans_fig_1.svg)](figures/07-allocation-order-scans_fig_1.html)
 
- file:  [7][2][9][4][1][8][3][6][5] ...
-
- Index order scan: follow the page chain, key order
-        1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
-        jumps:  [1] is at position 5, [2] at position 2, [3] at 7 ...
-        lots of small reads all over the file
-
- Allocation order scan: ask the IAM which extents belong to the index,
-                        read them front to back
-        [7][2][9][4][1][8][3][6][5]
-        --------------------------->
-        big reads, straight through the file
-```
+*Figure 7.1: Index order vs allocation order on random_order.* [Open the drawing](figures/07-allocation-order-scans_fig_1.html)
 
 The allocation order scan reads the pages in the order they sit on disk. Page order
 doesn't matter anymore. The price: rows come back in no particular order, and the scan

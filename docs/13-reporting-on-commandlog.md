@@ -19,19 +19,9 @@ After this lesson you can answer, with queries:
 Both kinds of rows name the index the same way: `DatabaseName`, `SchemaName`,
 `ObjectName`, `IndexName`, `PartitionNumber`. Put them on a timeline for one index:
 
-```text
- time --->
+[![Figure 13.1: Matching analysis rows to an index command](figures/13-reporting-on-commandlog_fig_1.svg)](figures/13-reporting-on-commandlog_fig_1.html)
 
- INDEX_ANALYSIS   A1              A2                         A3
-                  density 66%     density 66%                density 97%
-                  distance 92k    distance 92k               distance 1
-                                     |                        ^
- ALTER_INDEX                         +--- R1: REBUILD --------+
-                                          fragmentation 99%
-
- "before" for R1 = the last analysis before it (A2), at most 2 days old
- "after"  for R1 = the first analysis after it (A3)
-```
+*Figure 13.1: Matching analysis rows to an index command.* [Open the drawing](figures/13-reporting-on-commandlog_fig_1.html)
 
 In SQL that's two `OUTER APPLY ... TOP (1)` subqueries: one looks backwards in time, one
 forwards.
@@ -57,11 +47,9 @@ become columns. Sorted by `wasted_mb`: the top of the list is where space and me
 Indexes with low density that **IndexOptimize hasn't touched in the last 7 days**: the
 `empty_space` tables of your servers.
 
-```text
- latest analysis:  page_count >= 1,000
-                   page_density < (fill factor, or 100) - 15     <- not on purpose
-        AND NOT EXISTS an ALTER_INDEX row for it in the last 7 days
-```
+[![Figure 13.2: Report 2: finding the blind spot](figures/13-reporting-on-commandlog_fig_2.svg)](figures/13-reporting-on-commandlog_fig_2.html)
+
+*Figure 13.2: Report 2: finding the blind spot.* [Open the drawing](figures/13-reporting-on-commandlog_fig_2.html)
 
 The fill factor check matters. An index rebuilt at FILLFACTOR 80 is *meant* to be about
 80% full, so 78% is fine, and 60% isn't. The 15-point margin is a starting point; tune it.
@@ -92,16 +80,9 @@ Every analysis and every command for one index, in time order. Fill in the four 
 at the top. With a few weeks of history you can see the typical sawtooth of an index with a
 random key:
 
-```text
- density
- 100% |  *                    *                    *
-      |   *                    *                    *
-  80% |     *                    *                    *
-      |        *                    *                    *
-  67% |            * * * * *            * * * * *
-      +------------------------------------------------------> time
-         ^ rebuild             ^ rebuild            ^ rebuild
-```
+[![Figure 13.3: The density pattern of a random key](figures/13-reporting-on-commandlog_fig_3.svg)](figures/13-reporting-on-commandlog_fig_3.html)
+
+*Figure 13.3: The density pattern of a random key.* [Open the drawing](figures/13-reporting-on-commandlog_fig_3.html)
 
 After each rebuild, page splits bring density back to about two-thirds (lesson 03).
 If it's back down within a day or two, the rebuild buys very little. Then the better
@@ -149,12 +130,9 @@ Then run reports 2, 3 and 4.
   - `out_of_order`: density 97% → 97%, distance 1 → 1, 0 MB saved. A rebuild that didn't.
 - **Report 4** lists `out_of_order`: "pages full, next pages close".
 
-```text
-                 IndexOptimize alone          with IndexAnalysis
- out_of_order    rebuilt (100%)               rebuilt, and flagged as useless
- empty_space     invisible                    top of the blind-spot list
- random_order    rebuilt                      rebuilt, and shown to have helped
-```
+[![Figure 13.4: IndexOptimize alone vs with IndexAnalysis](figures/13-reporting-on-commandlog_fig_4.svg)](figures/13-reporting-on-commandlog_fig_4.html)
+
+*Figure 13.4: IndexOptimize alone vs with IndexAnalysis.* [Open the drawing](figures/13-reporting-on-commandlog_fig_4.html)
 
 ## Where to go from here
 

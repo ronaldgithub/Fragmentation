@@ -18,26 +18,9 @@ Everything SQL Server stores in a data file is stored in **pages** of 8 KB
 (8,192 bytes). A page is the smallest unit SQL Server reads from disk or keeps in memory.
 Even if you need one row, the whole page comes along.
 
-```text
- one page = 8,192 bytes
-+--------------------------------------------------+
-| page header (96 bytes)                           |
-|   page id         1:1234                         |
-|   previous page   1:1233   <-- page chain        |
-|   next page       1:1235   <-- page chain        |
-+--------------------------------------------------+
-| row 1                                            |
-| row 2                                            |
-| row 3                                            |
-| ...                                              |
-| row 23                                           |
-|                                                  |
-|                 free space                       |
-|                                                  |
-+--------------------------------------------------+
-| slot array: where each row starts (2 bytes/row)  |
-+--------------------------------------------------+
-```
+[![Figure 1.1: One 8 KB page](figures/01-pages-extents-btree_fig_1.svg)](figures/01-pages-extents-btree_fig_1.html)
+
+*Figure 1.1: One 8 KB page.* [Open the drawing](figures/01-pages-extents-btree_fig_1.html)
 
 The parts:
 
@@ -60,16 +43,9 @@ you exactly *where in the file* a page lives. Pages 1234 and 1235 are neighbours
 SQL Server doesn't hand out space to a table one page at a time. It hands out
 **extents**: 8 pages that sit next to each other in the file, 64 KB.
 
-```text
- data file
- ... | extent 154                     | extent 155                     | ...
-     +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
-     |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
-     +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
-      1232 ...                    1239 1240 ...                   1247
-     \______________________________/
-          8 pages = 64 KB
-```
+[![Figure 1.2: Pages are handed out in extents](figures/01-pages-extents-btree_fig_2.svg)](figures/01-pages-extents-btree_fig_2.html)
+
+*Figure 1.2: Pages are handed out in extents.* [Open the drawing](figures/01-pages-extents-btree_fig_2.html)
 
 Why it matters: a table that grows in whole extents gets runs of at least 8 neighbouring
 pages. Reading 8 neighbours is one 64 KB read instead of eight 8 KB reads. Read-ahead
@@ -81,22 +57,9 @@ those exact sizes, 512 KB versus 56 KB per read, in lesson 05.
 A clustered index is stored as a **B-tree**. "B" stands for *balanced*: every path from
 the top to the bottom has the same length.
 
-```text
-                         +------------------+
- root level (level 2)    | 1   | 1.1M | 2.2M |
-                         +------------------+
-                         /        |          \
-             +-----------+   +-----------+   +-----------+
- level 1     | 1|23|46|..|   |1.1M|...   |   |2.2M|...   |   intermediate
-             +-----------+   +-----------+   +-----------+   pages: keys +
-              /   |    \                                     page pointers
-             v    v     v
- leaf     +------+  +------+  +------+          +------+
- level 0  | 1-23 |<->|24-46|<->|47-69|<-> ... <->| ..3M |   the rows
-          +------+  +------+  +------+          +------+
-             ^                                      ^
-        first page                              last page
-```
+[![Figure 1.3: A clustered index is a B-tree](figures/01-pages-extents-btree_fig_3.svg)](figures/01-pages-extents-btree_fig_3.html)
+
+*Figure 1.3: A clustered index is a B-tree.* [Open the drawing](figures/01-pages-extents-btree_fig_3.html)
 
 The levels:
 
@@ -120,16 +83,9 @@ from the page header. Together they form the **page chain**: a list of all leaf 
 
 There are two ways to read every page of a table:
 
-```text
- Index order scan: follow the chain (key order)
+[![Figure 1.4: Two ways to read every page](figures/01-pages-extents-btree_fig_4.svg)](figures/01-pages-extents-btree_fig_4.html)
 
-     first page --> next --> next --> next --> ... --> last page
-
- Allocation order scan: walk the file (file order), ignore the chain
-
-     file:  [ page ][ page ][ page ][ page ][ page ][ page ] ...
-              -->     -->     -->     -->     -->     -->
-```
+*Figure 1.4: Two ways to read every page.* [Open the drawing](figures/01-pages-extents-btree_fig_4.html)
 
 - An **index order scan** starts at the first leaf page and keeps following "next page".
   This is what a normal scan does, because it returns rows in key order for free.
@@ -147,13 +103,9 @@ the scan is:
 2. **How full is each page?** Half-empty pages mean twice as many pages for the same rows:
    twice the reads, twice the memory.
 
-```text
- Next page is close (good)        Next page is far away (bad)
+[![Figure 1.5: A close next page vs a far one](figures/01-pages-extents-btree_fig_5.svg)](figures/01-pages-extents-btree_fig_5.html)
 
- file: [p1][p2][p3][p4]           file: [p1]......[p3]......[p2]......[p4]
-         \__/ \__/ \__/                    \__________________/
-       one big read                      each hop is its own read
-```
+*Figure 1.5: A close next page vs a far one.* [Open the drawing](figures/01-pages-extents-btree_fig_5.html)
 
 These two questions are exactly the **two kinds of fragmentation** in lesson 02.
 

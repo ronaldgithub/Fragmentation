@@ -16,17 +16,9 @@ you can:
 
 ## Drawing: more rows per page, same layout problems
 
-```text
- uncompressed                 PAGE compressed
- +-------+                    +-------+
- |row 1  |                    |r1 r2 r3|
- |row 2  |                    |r4 r5 r6|      about twice as many rows per page
- |row 3  |                    |r7 r8 r9|      -> about half the pages
- +-------+                    +-------+
+[![Figure 9.1: Compression: more rows per page, same layout](figures/09-page-compression_fig_1.svg)](figures/09-page-compression_fig_1.html)
 
- random_order_page in the file:
-   [7## ][2## ][9## ][4## ][1## ] ...    still scattered, still 2/3 full
-```
+*Figure 9.1: Compression: more rows per page, same layout.* [Open the drawing](figures/09-page-compression_fig_1.html)
 
 - **ROW compression** stores each value in as few bytes as it needs. An `int` holding `5`
   takes 1 byte instead of 4, fixed-length types don't waste their unused bytes, and so on.
@@ -106,13 +98,9 @@ EXECUTE sys.sp_estimate_data_compression_savings
 
 Compared with lesson 05:
 
-```text
-                     pages     cold elapsed_ms   avg KB per read
- clean              130,634         672               502
- clean_page          68,011         438               501
- random_order       189,548       1,360                56
- random_order_page   98,363         867                56   <- still 56 KB
-```
+[![Figure 9.2: Compression halves the cost, not the problem](figures/09-page-compression_fig_2.svg)](figures/09-page-compression_fig_2.html)
+
+*Figure 9.2: Compression halves the cost, not the problem.* [Open the drawing](figures/09-page-compression_fig_2.html)
 
 - Compression **about halves** the pages, the reads, and the time.
 - It changes **neither** percentage. `random_order_page` is just as scattered and just as

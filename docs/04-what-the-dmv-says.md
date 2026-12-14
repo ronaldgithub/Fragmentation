@@ -20,24 +20,9 @@ After this lesson you can:
 Most index maintenance, including Ola Hallengren's `IndexOptimize` with its defaults,
 looks only at **page count** and **logical fragmentation**:
 
-```text
-                       +-----------------------+
- every index --------> | page_count < 1,000 ?  |--- yes --> skip (too small to matter)
-                       +-----------------------+
-                                  | no
-                                  v
-                       +-----------------------+
-                       | fragmentation < 5% ?  |--- yes --> do nothing     (Low)
-                       +-----------------------+
-                                  | no
-                                  v
-                       +-----------------------+
-                       | fragmentation < 30% ? |--- yes --> REORGANIZE     (Medium)
-                       +-----------------------+
-                                  | no
-                                  v
-                                REBUILD                      (High)
-```
+[![Figure 4.1: How IndexOptimize decides, with its defaults](figures/04-what-the-dmv-says_fig_1.svg)](figures/04-what-the-dmv-says_fig_1.html)
+
+*Figure 4.1: How IndexOptimize decides, with its defaults.* [Open the drawing](figures/04-what-the-dmv-says_fig_1.html)
 
 The numbers are Ola's defaults: `@MinNumberOfPages = 1000`,
 `@FragmentationLevel1 = 5`, `@FragmentationLevel2 = 30`. With the default
@@ -128,13 +113,9 @@ Query 2: IndexOptimize would rebuild **`out_of_order`**, **`random_order`** and
 **`random_order_page`**. It would do nothing with `clean`, `clean_page`, and
 **`empty_space`**.
 
-```text
-                         IndexOptimize says        what it actually costs (lessons 05-08)
- clean                   leave it                  nothing to fix
- out_of_order            REBUILD (100%!)           nothing to fix
- empty_space             leave it (0%)             455 MB wasted on disk and in memory
- random_order            REBUILD (99%)             slow cold scans, and 455 MB wasted
-```
+[![Figure 4.2: What IndexOptimize says vs what it costs](figures/04-what-the-dmv-says_fig_2.svg)](figures/04-what-the-dmv-says_fig_2.html)
+
+*Figure 4.2: What IndexOptimize says vs what it costs.* [Open the drawing](figures/04-what-the-dmv-says_fig_2.html)
 
 By the numbers, `out_of_order` is the worst index in the database and `empty_space` is
 perfect. The next lessons measure what each table really costs, and it comes out almost

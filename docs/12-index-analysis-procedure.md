@@ -15,19 +15,9 @@ Fill the blind spots from lesson 11. After this lesson you can:
 
 ## Drawing: where it fits
 
-```text
- SQL Agent job "IndexOptimize - USER_DATABASES"
+[![Figure 12.1: IndexAnalysis next to IndexOptimize](figures/12-index-analysis-procedure_fig_1.svg)](figures/12-index-analysis-procedure_fig_1.html)
 
-   step 1: master.dbo.IndexAnalysis   ---->  CommandLog rows  CommandType = INDEX_ANALYSIS
-           (every index, even the ones                         ExtendedInfo = density, wasted MB,
-            nobody will touch)                                 memory, usage, distance ...
-
-   step 2: master.dbo.IndexOptimize   ---->  CommandLog rows  CommandType = ALTER_INDEX
-           (unchanged)                                         ExtendedInfo = page count, fragmentation
-
-                         same table, same index columns
-                         -> join them in lesson 13
-```
+*Figure 12.1: IndexAnalysis next to IndexOptimize.* [Open the drawing](figures/12-index-analysis-procedure_fig_1.html)
 
 Ola's procedures aren't changed. When you upgrade the Maintenance Solution, nothing breaks.
 Our rows use their own `CommandType`, so Ola's own reports and the cleanup job just see
@@ -58,30 +48,9 @@ after a restart means something different from "0 scans" after three months. Tha
 
 ## Drawing: how the procedure works
 
-```text
- @Databases = 'USER_DATABASES, -Archive%'
-        |
-        v
- 1. which databases?      sys.databases: online, not a snapshot, not tempdb,
-                          matches the list, not excluded
-        |
-        v
- 2. per database (cheap)  sys.indexes + sys.partitions + sys.dm_db_partition_stats
-                          -> every rowstore index partition with >= @MinPageCount pages
-                          + usage stats
-                          + buffer pool pages (if @BufferPool = 'Y')
-        |
-        v
- 3. per index partition   start time
-    (reads pages)         sys.dm_db_index_physical_stats (@Mode)
-                          sys.dm_db_index_operational_stats
-                          sys.dm_db_database_page_allocations (if @PageDistance = 'Y')
-                          end time, error number and message if something failed
-                          -> one INSERT into dbo.CommandLog (if @LogToTable = 'Y')
-        |
-        v
- 4. return everything as a result set
-```
+[![Figure 12.2: How dbo.IndexAnalysis works](figures/12-index-analysis-procedure_fig_2.svg)](figures/12-index-analysis-procedure_fig_2.html)
+
+*Figure 12.2: How dbo.IndexAnalysis works.* [Open the drawing](figures/12-index-analysis-procedure_fig_2.html)
 
 Step 3 handles each index on its own, with `TRY ... CATCH`. If one index fails (it was
 dropped during the run, a lock timeout, ...) that row gets an `ErrorNumber` and
