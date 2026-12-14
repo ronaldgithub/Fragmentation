@@ -383,10 +383,15 @@ def main():
 
     # 3. the real content, with all links known
     for i, f in enumerate(files, 1):
-        html = wrap_lesson(convert(f.read_text(encoding="utf-8"), links, media), i, page["link"])
+        lesson_md = f.read_text(encoding="utf-8")
+        html = wrap_lesson(convert(lesson_md, links, media), i, page["link"])
         first = sorted(s for s in pngs if s.startswith(f.stem + "_fig_"))[0]
+        t = plain(title_of(lesson_md))  # Yoast titles without the site name
         wp.call("POST", f"posts/{state['posts'][f.name]}",
-                json={"content": html, "featured_media": state["media"][first]["id"]})
+                json={"content": html, "featured_media": state["media"][first]["id"],
+                      "meta": {"_yoast_wpseo_title": t,
+                               "_yoast_wpseo_opengraph-title": t,
+                               "_yoast_wpseo_twitter-title": t}})
         print(f"  {links[f.name]}")
     wp.call("POST", f"pages/{page['id']}",
             json={"content": wrap_overview(convert(md, links, media), media),

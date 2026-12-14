@@ -9,6 +9,9 @@ fragmentation with what it actually costs in disk reads, CPU time and memory.
 
 ## What's in here
 
+The two demo scripts, `frogman_lamentation_setup.sql` and `frogman_lamentation.sql`, are by
+[Erik Darling](https://erikdarling.com/) (Erik Darling Data), from his video above.
+
 | File | Purpose |
 | --- | --- |
 | [frogman_lamentation_setup.sql](frogman_lamentation_setup.sql) | Builds the `FragmentationDemo` database, its tables and the helper procedures. Run once before the demo. |
@@ -83,7 +86,8 @@ elapsed time.
 
 ## Credits
 
-- The demo and the video are by [Erik Darling Data](https://erikdarling.com/). The course
+- The demo scripts (`frogman_lamentation_setup.sql` and `frogman_lamentation.sql`) and the
+  video are by [Erik Darling Data](https://erikdarling.com/). The course
   and the logging procedure build on that work.
 - [Paul Randal](https://www.sqlskills.com/blogs/paul/) wrote the 5% and 30% fragmentation
   thresholds that most maintenance jobs, including Ola Hallengren's defaults, still use.
