@@ -1,0 +1,168 @@
+<svg width="992" height="452" viewBox="-16 -16 992 452" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg">
+<title id="t">Read-ahead keeps the buffer pool ahead of the scan</title><desc id="d">Read-ahead looks at the pages coming up and reads neighbouring ones in big reads, before the query asks.</desc>
+<style><![CDATA[
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #1b2230;
+  --muted: #5d6676;
+  --line: #d5d9e0;
+  --line-strong: #9aa3b2;
+  --data: #2f6bd8;
+  --data-soft: #d6e2fa;
+  --good: #19885d;
+  --good-soft: #d5f0e3;
+  --warn: #c77b0a;
+  --warn-soft: #fbe9c8;
+  --bad: #c9362e;
+  --bad-soft: #f8dcd9;
+  --purple: #7b55d1;
+  --free: #f1f3f7;
+  --hdr: #ece8fb;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141a;
+    --surface: #1a1f28;
+    --ink: #e7eaf0;
+    --muted: #9aa3b3;
+    --line: #333b49;
+    --line-strong: #5c6678;
+    --data: #6d9dff;
+    --data-soft: #233656;
+    --good: #43c58f;
+    --good-soft: #173a2c;
+    --warn: #f0a93a;
+    --warn-soft: #3d2f15;
+    --bad: #ff6f66;
+    --bad-soft: #43201e;
+    --purple: #a88bff;
+    --free: #222834;
+    --hdr: #2a2545;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #11141a;
+  --surface: #1a1f28;
+  --ink: #e7eaf0;
+  --muted: #9aa3b3;
+  --line: #333b49;
+  --line-strong: #5c6678;
+  --data: #6d9dff;
+  --data-soft: #233656;
+  --good: #43c58f;
+  --good-soft: #173a2c;
+  --warn: #f0a93a;
+  --warn-soft: #3d2f15;
+  --bad: #ff6f66;
+  --bad-soft: #43201e;
+  --purple: #a88bff;
+  --free: #222834;
+  --hdr: #2a2545;
+  color-scheme: dark;
+}
+
+svg .svg-bg { fill: var(--surface); stroke: var(--line); }
+/* ---------- SVG: text ---------- */
+svg text { font-family: var(--sans); font-size: 14px; fill: var(--ink); }
+svg .mono { font-family: var(--mono); }
+svg .strong { font-weight: 700; }
+svg .title { font-size: 17px; font-weight: 700; }
+svg .h { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+svg .bt { font-size: 14px; }
+svg .sm, svg .sm-ink, svg .sm-data, svg .sm-good, svg .sm-bad, svg .sm-warn { font-size: 13px; }
+svg .xs, svg .xs-ink, svg .xs-good, svg .xs-bad, svg .xs-data, svg .xs-warn { font-size: 11.5px; }
+svg .sm, svg .xs, svg .muted { fill: var(--muted); }
+svg .sm-data, svg .xs-data { fill: var(--data); }
+svg .good, svg .sm-good, svg .xs-good { fill: var(--good); }
+svg .bad, svg .sm-bad, svg .xs-bad { fill: var(--bad); }
+svg .warn, svg .sm-warn, svg .xs-warn { fill: var(--warn); }
+svg .plbl { font-family: var(--mono); font-size: 13px; font-weight: 700; fill: var(--ink); }
+svg .chip { fill: var(--surface); opacity: .92; }
+svg .plbl.xs { font-size: 11px; }
+
+/* ---------- SVG: pages ---------- */
+svg .pg { fill: var(--free); stroke: var(--line-strong); stroke-width: 1.5; }
+svg .pg-big { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+svg .pg-hl { fill: var(--free); stroke: var(--good); stroke-width: 2.5; }
+svg .pg-free { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .pg-waste { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.5; }
+svg .pg-gone { fill: none; stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 4 4; }
+svg .fill { fill: var(--data); }
+svg .fill-soft { fill: var(--data-soft); }
+svg .fill-good { fill: var(--good); }
+svg .fill-warn { fill: var(--warn); }
+svg .fill-bad { fill: var(--bad); }
+svg .fill-purple { fill: var(--purple); }
+svg .hdr { fill: var(--hdr); }
+svg .row { fill: var(--data-soft); stroke: var(--data); stroke-width: 1; }
+svg .free-area { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 5 5; }
+svg .slot-bg { fill: var(--hdr); }
+svg .slot { fill: var(--purple); }
+svg .spacer { fill: url(#hatch); stroke: var(--line-strong); }
+svg .hatch-bg { fill: var(--free); }
+svg .hatch-ln { stroke: var(--line-strong); stroke-width: 2; }
+svg .bar { fill: var(--data-soft); stroke: var(--data); stroke-width: 1.2; }
+svg .dot { fill: var(--surface); stroke: var(--data); stroke-width: 2; }
+
+/* ---------- SVG: boxes ---------- */
+svg .box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.3; }
+svg .box-strong { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
+svg .box-soft { fill: var(--free); stroke: var(--line); stroke-width: 1.2; }
+svg .box-data { fill: var(--data-soft); stroke: var(--data); stroke-width: 1.3; }
+svg .box-good { fill: var(--good-soft); stroke: var(--good); stroke-width: 1.3; }
+svg .box-warn { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.3; }
+svg .box-bad { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.3; }
+svg .box-muted { fill: var(--free); stroke: var(--line-strong); stroke-width: 1.2; }
+svg .decision { fill: var(--surface); stroke: var(--data); stroke-width: 2; }
+svg .pill { fill: var(--hdr); stroke: var(--purple); stroke-width: 1.5; }
+svg .note-bad { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.3; stroke-dasharray: 6 4; }
+svg .band-data { fill: var(--data-soft); }
+svg .band-good { fill: var(--good-soft); }
+svg .pool { fill: var(--free); stroke: var(--line); stroke-width: 1.5; }
+svg .row-data { fill: var(--data-soft); }
+svg .row-warn { fill: var(--warn-soft); }
+svg .c-good { fill: var(--good-soft); stroke: var(--good); stroke-width: 1.5; }
+svg .c-warn { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.5; }
+svg .c-bad { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.5; }
+svg .c-good-t { fill: var(--good); }
+svg .c-warn-t { fill: var(--warn); }
+svg .c-bad-t { fill: var(--bad); }
+
+/* ---------- SVG: badges ---------- */
+svg .b-good { fill: var(--good-soft); stroke: var(--good); }
+svg .b-warn { fill: var(--warn-soft); stroke: var(--warn); }
+svg .b-bad { fill: var(--bad-soft); stroke: var(--bad); }
+svg .b-muted { fill: var(--free); stroke: var(--line-strong); }
+svg .b-good-t, svg .b-warn-t, svg .b-bad-t, svg .b-muted-t { font-size: 12.5px; font-weight: 700; }
+svg .b-good-t { fill: var(--good); }
+svg .b-warn-t { fill: var(--warn); }
+svg .b-bad-t { fill: var(--bad); }
+svg .b-muted-t { fill: var(--ink); }
+
+/* ---------- SVG: lines ---------- */
+svg .ln, svg .ln-data, svg .ln-good, svg .ln-bad, svg .ln-warn { fill: none; stroke-width: 1.6; }
+svg .ln { stroke: var(--line-strong); }
+svg .ln-data { stroke: var(--data); }
+svg .ln-good { stroke: var(--good); }
+svg .ln-bad { stroke: var(--bad); }
+svg .ln-warn { stroke: var(--warn); }
+svg .ln-grid { stroke: var(--line); stroke-width: 1; }
+svg .thick { stroke-width: 2.6; }
+svg .dash { stroke-dasharray: 6 5; }
+svg .mk { fill: var(--line-strong); }
+svg .mk-data { fill: var(--data); }
+svg .mk-good { fill: var(--good); }
+svg .mk-bad { fill: var(--bad); }
+svg .mk-warn { fill: var(--warn); }
+]]></style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-data"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-good"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-bad"/></marker><marker id="ahw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-warn"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hatch-bg"/><line x1="0" y1="0" x2="0" y2="8" class="hatch-ln"/></pattern></defs>
+<rect x="-15" y="-15" width="990" height="450" rx="14" class="svg-bg"/>
+<text x="30" y="57" text-anchor="start" class="h">the query</text><text x="30" y="140" text-anchor="start" class="h">buffer pool</text><text x="30" y="245" text-anchor="start" class="h">read-ahead</text><text x="30" y="350" text-anchor="start" class="h">disk</text><rect x="220" y="30" width="500" height="44" rx="8" class="box" /><text x="470.0" y="57.0" text-anchor="middle" class="bt">reads pages from memory, one by one</text><rect x="200" y="104" width="720" height="68" rx="10" class="pool" /><rect x="220" y="116" width="52" height="44" rx="4" class="pg" /><rect x="222" y="119.2" width="48" height="38.8" rx="2" class="fill" /><rect x="234.0" y="130.0" width="24" height="16" rx="4" class="chip" /><text x="246.0" y="142.0" text-anchor="middle" class="plbl xs">p1</text><rect x="282" y="116" width="52" height="44" rx="4" class="pg" /><rect x="284" y="119.2" width="48" height="38.8" rx="2" class="fill" /><rect x="296.0" y="130.0" width="24" height="16" rx="4" class="chip" /><text x="308.0" y="142.0" text-anchor="middle" class="plbl xs">p2</text><rect x="344" y="116" width="52" height="44" rx="4" class="pg" /><rect x="346" y="119.2" width="48" height="38.8" rx="2" class="fill" /><rect x="358.0" y="130.0" width="24" height="16" rx="4" class="chip" /><text x="370.0" y="142.0" text-anchor="middle" class="plbl xs">p3</text><rect x="406" y="116" width="52" height="44" rx="4" class="pg" /><rect x="408" y="119.2" width="48" height="38.8" rx="2" class="fill" /><rect x="420.0" y="130.0" width="24" height="16" rx="4" class="chip" /><text x="432.0" y="142.0" text-anchor="middle" class="plbl xs">p4</text><rect x="468" y="116" width="52" height="44" rx="4" class="pg" /><rect x="470" y="119.2" width="48" height="38.8" rx="2" class="fill" /><rect x="482.0" y="130.0" width="24" height="16" rx="4" class="chip" /><text x="494.0" y="142.0" text-anchor="middle" class="plbl xs">p5</text><rect x="530" y="116" width="52" height="44" rx="4" class="pg" /><rect x="532" y="119.2" width="48" height="38.8" rx="2" class="fill" /><rect x="544.0" y="130.0" width="24" height="16" rx="4" class="chip" /><text x="556.0" y="142.0" text-anchor="middle" class="plbl xs">p6</text><rect x="592" y="116" width="52" height="44" rx="4" class="pg" /><rect x="594" y="119.2" width="48" height="38.8" rx="2" class="fill" /><rect x="606.0" y="130.0" width="24" height="16" rx="4" class="chip" /><text x="618.0" y="142.0" text-anchor="middle" class="plbl xs">p7</text><rect x="654" y="116" width="52" height="44" rx="4" class="pg" /><rect x="656" y="119.2" width="48" height="38.8" rx="2" class="fill" /><rect x="668.0" y="130.0" width="24" height="16" rx="4" class="chip" /><text x="680.0" y="142.0" text-anchor="middle" class="plbl xs">p8</text><text x="740" y="144" text-anchor="start" class="sm">… already in memory</text><line x1="470" y1="104" x2="470" y2="76" class="ln-data thick" marker-end="url(#ahd)"/><rect x="220" y="210" width="600" height="64" rx="8" class="box-data" /><text x="520.0" y="238.0" text-anchor="middle" class="bt">“The next 64 pages are p65 … p128, all neighbours:</text><text x="520.0" y="256.0" text-anchor="middle" class="bt">one 512 KB read, please.”</text><line x1="520" y1="274" x2="520" y2="318" class="ln-data thick" marker-end="url(#ahd)"/><text x="530" y="302" text-anchor="start" class="sm">issues the read</text><rect x="200" y="320" width="720" height="50" rx="6" class="pg" /><rect x="206.0" y="326" width="19" height="38" rx="2" class="fill-soft" /><rect x="228.2" y="326" width="19" height="38" rx="2" class="fill-soft" /><rect x="250.4" y="326" width="19" height="38" rx="2" class="fill-soft" /><rect x="272.6" y="326" width="19" height="38" rx="2" class="fill-soft" /><rect x="294.8" y="326" width="19" height="38" rx="2" class="fill" /><rect x="317.0" y="326" width="19" height="38" rx="2" class="fill" /><rect x="339.2" y="326" width="19" height="38" rx="2" class="fill" /><rect x="361.4" y="326" width="19" height="38" rx="2" class="fill" /><rect x="383.6" y="326" width="19" height="38" rx="2" class="fill" /><rect x="405.79999999999995" y="326" width="19" height="38" rx="2" class="fill" /><rect x="428.0" y="326" width="19" height="38" rx="2" class="fill" /><rect x="450.2" y="326" width="19" height="38" rx="2" class="fill" /><rect x="472.4" y="326" width="19" height="38" rx="2" class="fill" /><rect x="494.59999999999997" y="326" width="19" height="38" rx="2" class="fill" /><rect x="516.8" y="326" width="19" height="38" rx="2" class="fill" /><rect x="539.0" y="326" width="19" height="38" rx="2" class="fill" /><rect x="561.2" y="326" width="19" height="38" rx="2" class="fill" /><rect x="583.4" y="326" width="19" height="38" rx="2" class="fill" /><rect x="605.5999999999999" y="326" width="19" height="38" rx="2" class="fill" /><rect x="627.8" y="326" width="19" height="38" rx="2" class="fill" /><rect x="650.0" y="326" width="19" height="38" rx="2" class="fill" /><rect x="672.2" y="326" width="19" height="38" rx="2" class="fill" /><rect x="694.4" y="326" width="19" height="38" rx="2" class="fill" /><rect x="716.5999999999999" y="326" width="19" height="38" rx="2" class="fill" /><rect x="738.8" y="326" width="19" height="38" rx="2" class="fill" /><rect x="761.0" y="326" width="19" height="38" rx="2" class="fill" /><rect x="783.1999999999999" y="326" width="19" height="38" rx="2" class="fill" /><rect x="805.4" y="326" width="19" height="38" rx="2" class="fill" /><rect x="827.6" y="326" width="19" height="38" rx="2" class="fill-soft" /><rect x="849.8" y="326" width="19" height="38" rx="2" class="fill-soft" /><rect x="872.0" y="326" width="19" height="38" rx="2" class="fill-soft" /><rect x="894.1999999999999" y="326" width="19" height="38" rx="2" class="fill-soft" /><path d="M294,376 L294,384 L826,384 L826,376" class="ln-good"/><text x="560.0" y="402" text-anchor="middle" class="sm-good strong">64 neighbouring pages = 512 KB, one read</text><path d="M920,345 C960,345 960,138 922,138" class="ln-good thick" marker-end="url(#ahg)"/>
+</svg>

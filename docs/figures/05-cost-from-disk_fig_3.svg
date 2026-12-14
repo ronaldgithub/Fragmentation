@@ -1,0 +1,168 @@
+<svg width="992" height="312" viewBox="-16 -16 992 312" role="img" aria-labelledby="t d" xmlns="http://www.w3.org/2000/svg">
+<title id="t">Why read stall can be bigger than elapsed time</title><desc id="d">Read-ahead keeps many reads going at once. Stall adds up the time of every read.</desc>
+<style><![CDATA[
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #1b2230;
+  --muted: #5d6676;
+  --line: #d5d9e0;
+  --line-strong: #9aa3b2;
+  --data: #2f6bd8;
+  --data-soft: #d6e2fa;
+  --good: #19885d;
+  --good-soft: #d5f0e3;
+  --warn: #c77b0a;
+  --warn-soft: #fbe9c8;
+  --bad: #c9362e;
+  --bad-soft: #f8dcd9;
+  --purple: #7b55d1;
+  --free: #f1f3f7;
+  --hdr: #ece8fb;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141a;
+    --surface: #1a1f28;
+    --ink: #e7eaf0;
+    --muted: #9aa3b3;
+    --line: #333b49;
+    --line-strong: #5c6678;
+    --data: #6d9dff;
+    --data-soft: #233656;
+    --good: #43c58f;
+    --good-soft: #173a2c;
+    --warn: #f0a93a;
+    --warn-soft: #3d2f15;
+    --bad: #ff6f66;
+    --bad-soft: #43201e;
+    --purple: #a88bff;
+    --free: #222834;
+    --hdr: #2a2545;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #11141a;
+  --surface: #1a1f28;
+  --ink: #e7eaf0;
+  --muted: #9aa3b3;
+  --line: #333b49;
+  --line-strong: #5c6678;
+  --data: #6d9dff;
+  --data-soft: #233656;
+  --good: #43c58f;
+  --good-soft: #173a2c;
+  --warn: #f0a93a;
+  --warn-soft: #3d2f15;
+  --bad: #ff6f66;
+  --bad-soft: #43201e;
+  --purple: #a88bff;
+  --free: #222834;
+  --hdr: #2a2545;
+  color-scheme: dark;
+}
+
+svg .svg-bg { fill: var(--surface); stroke: var(--line); }
+/* ---------- SVG: text ---------- */
+svg text { font-family: var(--sans); font-size: 14px; fill: var(--ink); }
+svg .mono { font-family: var(--mono); }
+svg .strong { font-weight: 700; }
+svg .title { font-size: 17px; font-weight: 700; }
+svg .h { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+svg .bt { font-size: 14px; }
+svg .sm, svg .sm-ink, svg .sm-data, svg .sm-good, svg .sm-bad, svg .sm-warn { font-size: 13px; }
+svg .xs, svg .xs-ink, svg .xs-good, svg .xs-bad, svg .xs-data, svg .xs-warn { font-size: 11.5px; }
+svg .sm, svg .xs, svg .muted { fill: var(--muted); }
+svg .sm-data, svg .xs-data { fill: var(--data); }
+svg .good, svg .sm-good, svg .xs-good { fill: var(--good); }
+svg .bad, svg .sm-bad, svg .xs-bad { fill: var(--bad); }
+svg .warn, svg .sm-warn, svg .xs-warn { fill: var(--warn); }
+svg .plbl { font-family: var(--mono); font-size: 13px; font-weight: 700; fill: var(--ink); }
+svg .chip { fill: var(--surface); opacity: .92; }
+svg .plbl.xs { font-size: 11px; }
+
+/* ---------- SVG: pages ---------- */
+svg .pg { fill: var(--free); stroke: var(--line-strong); stroke-width: 1.5; }
+svg .pg-big { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+svg .pg-hl { fill: var(--free); stroke: var(--good); stroke-width: 2.5; }
+svg .pg-free { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .pg-waste { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.5; }
+svg .pg-gone { fill: none; stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 4 4; }
+svg .fill { fill: var(--data); }
+svg .fill-soft { fill: var(--data-soft); }
+svg .fill-good { fill: var(--good); }
+svg .fill-warn { fill: var(--warn); }
+svg .fill-bad { fill: var(--bad); }
+svg .fill-purple { fill: var(--purple); }
+svg .hdr { fill: var(--hdr); }
+svg .row { fill: var(--data-soft); stroke: var(--data); stroke-width: 1; }
+svg .free-area { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 5 5; }
+svg .slot-bg { fill: var(--hdr); }
+svg .slot { fill: var(--purple); }
+svg .spacer { fill: url(#hatch); stroke: var(--line-strong); }
+svg .hatch-bg { fill: var(--free); }
+svg .hatch-ln { stroke: var(--line-strong); stroke-width: 2; }
+svg .bar { fill: var(--data-soft); stroke: var(--data); stroke-width: 1.2; }
+svg .dot { fill: var(--surface); stroke: var(--data); stroke-width: 2; }
+
+/* ---------- SVG: boxes ---------- */
+svg .box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.3; }
+svg .box-strong { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
+svg .box-soft { fill: var(--free); stroke: var(--line); stroke-width: 1.2; }
+svg .box-data { fill: var(--data-soft); stroke: var(--data); stroke-width: 1.3; }
+svg .box-good { fill: var(--good-soft); stroke: var(--good); stroke-width: 1.3; }
+svg .box-warn { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.3; }
+svg .box-bad { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.3; }
+svg .box-muted { fill: var(--free); stroke: var(--line-strong); stroke-width: 1.2; }
+svg .decision { fill: var(--surface); stroke: var(--data); stroke-width: 2; }
+svg .pill { fill: var(--hdr); stroke: var(--purple); stroke-width: 1.5; }
+svg .note-bad { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.3; stroke-dasharray: 6 4; }
+svg .band-data { fill: var(--data-soft); }
+svg .band-good { fill: var(--good-soft); }
+svg .pool { fill: var(--free); stroke: var(--line); stroke-width: 1.5; }
+svg .row-data { fill: var(--data-soft); }
+svg .row-warn { fill: var(--warn-soft); }
+svg .c-good { fill: var(--good-soft); stroke: var(--good); stroke-width: 1.5; }
+svg .c-warn { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.5; }
+svg .c-bad { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.5; }
+svg .c-good-t { fill: var(--good); }
+svg .c-warn-t { fill: var(--warn); }
+svg .c-bad-t { fill: var(--bad); }
+
+/* ---------- SVG: badges ---------- */
+svg .b-good { fill: var(--good-soft); stroke: var(--good); }
+svg .b-warn { fill: var(--warn-soft); stroke: var(--warn); }
+svg .b-bad { fill: var(--bad-soft); stroke: var(--bad); }
+svg .b-muted { fill: var(--free); stroke: var(--line-strong); }
+svg .b-good-t, svg .b-warn-t, svg .b-bad-t, svg .b-muted-t { font-size: 12.5px; font-weight: 700; }
+svg .b-good-t { fill: var(--good); }
+svg .b-warn-t { fill: var(--warn); }
+svg .b-bad-t { fill: var(--bad); }
+svg .b-muted-t { fill: var(--ink); }
+
+/* ---------- SVG: lines ---------- */
+svg .ln, svg .ln-data, svg .ln-good, svg .ln-bad, svg .ln-warn { fill: none; stroke-width: 1.6; }
+svg .ln { stroke: var(--line-strong); }
+svg .ln-data { stroke: var(--data); }
+svg .ln-good { stroke: var(--good); }
+svg .ln-bad { stroke: var(--bad); }
+svg .ln-warn { stroke: var(--warn); }
+svg .ln-grid { stroke: var(--line); stroke-width: 1; }
+svg .thick { stroke-width: 2.6; }
+svg .dash { stroke-dasharray: 6 5; }
+svg .mk { fill: var(--line-strong); }
+svg .mk-data { fill: var(--data); }
+svg .mk-good { fill: var(--good); }
+svg .mk-bad { fill: var(--bad); }
+svg .mk-warn { fill: var(--warn); }
+]]></style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-data"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-good"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-bad"/></marker><marker id="ahw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-warn"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hatch-bg"/><line x1="0" y1="0" x2="0" y2="8" class="hatch-ln"/></pattern></defs>
+<rect x="-15" y="-15" width="990" height="310" rx="14" class="svg-bg"/>
+<path d="M100,44 L100,36 L810,36 L810,44" class="ln-data"/><text x="455.0" y="28" text-anchor="middle" class="sm-data strong">elapsed_ms = start to end (small)</text><rect x="100" y="60" width="260" height="18" rx="4" class="bar" /><text x="92" y="74" text-anchor="end" class="xs">read 1</text><rect x="190" y="86" width="260" height="18" rx="4" class="bar" /><text x="182" y="100" text-anchor="end" class="xs">read 2</text><rect x="280" y="112" width="260" height="18" rx="4" class="bar" /><text x="272" y="126" text-anchor="end" class="xs">read 3</text><rect x="370" y="138" width="260" height="18" rx="4" class="bar" /><text x="362" y="152" text-anchor="end" class="xs">read 4</text><rect x="460" y="164" width="260" height="18" rx="4" class="bar" /><text x="452" y="178" text-anchor="end" class="xs">read 5</text><rect x="550" y="190" width="260" height="18" rx="4" class="bar" /><text x="542" y="204" text-anchor="end" class="xs">read 6</text><line x1="60" y1="232" x2="900" y2="232" class="ln" marker-end="url(#ah)"/><text x="905" y="236" text-anchor="start" class="sm">time</text><text x="480" y="262" text-anchor="middle" class="sm-warn strong">read_stall_ms = the length of every bar, added up (large): read-ahead keeps many reads going at once.</text>
+</svg>

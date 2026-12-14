@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 13.2: Report 2: finding the blind spot</title>
+<link rel="stylesheet" href="figure.css">
+</head>
+<body>
+<main>
+<nav class="top"><a href="../13-reporting-on-commandlog.md">← Lesson 13: Reporting on CommandLog</a><a href="index.html">All figures</a></nav>
+<p class="eyebrow">Figure 13.2</p>
+<h1>Report 2: finding the blind spot</h1>
+<p class="lede">Indexes with unplanned empty space that IndexOptimize hasn&#x27;t touched.</p>
+<figure><svg viewBox="0 0 960 190" role="img" aria-label="Report 2: finding the blind spot" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-data"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-good"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-bad"/></marker><marker id="ahw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-warn"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hatch-bg"/><line x1="0" y1="0" x2="0" y2="8" class="hatch-ln"/></pattern></defs><rect x="20" y="50" width="160" height="80" rx="8" class="box" /><text x="100.0" y="85.0" text-anchor="middle" class="bt strong">latest analysis</text><text x="100.0" y="105.0" text-anchor="middle" class="bt">per index</text><line x1="180" y1="90" x2="204" y2="90" class="ln" marker-end="url(#ah)"/><rect x="206" y="50" width="160" height="80" rx="8" class="box" /><text x="286.0" y="85.0" text-anchor="middle" class="bt strong">page_count</text><text x="286.0" y="105.0" text-anchor="middle" class="bt">≥ 1,000</text><line x1="366" y1="90" x2="390" y2="90" class="ln" marker-end="url(#ah)"/><rect x="392" y="50" width="160" height="80" rx="8" class="box" /><text x="472.0" y="85.0" text-anchor="middle" class="bt strong">density &lt;</text><text x="472.0" y="105.0" text-anchor="middle" class="bt">fill factor − 15</text><line x1="552" y1="90" x2="576" y2="90" class="ln" marker-end="url(#ah)"/><rect x="578" y="50" width="160" height="80" rx="8" class="box" /><text x="658.0" y="85.0" text-anchor="middle" class="bt strong">no ALTER_INDEX</text><text x="658.0" y="105.0" text-anchor="middle" class="bt">in the last 7 days</text><line x1="738" y1="90" x2="762" y2="90" class="ln" marker-end="url(#ah)"/><rect x="764" y="50" width="160" height="80" rx="8" class="box-warn" /><text x="844.0" y="85.0" text-anchor="middle" class="bt strong">blind spot</text><text x="844.0" y="105.0" text-anchor="middle" class="bt">list</text><text x="480" y="172" text-anchor="middle" class="sm-warn strong">Example: empty_space, ~485 MB of empty space, never touched by IndexOptimize.</text></svg></figure>
+<nav class="pager"><a href="13-reporting-on-commandlog_fig_1.html">← Figure 13.1: Matching analysis rows to an index command</a><a class="next" href="13-reporting-on-commandlog_fig_3.html">Figure 13.3: The density pattern of a random key →</a></nav>
+</main>
+</body>
+</html>
