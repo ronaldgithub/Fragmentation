@@ -30,6 +30,12 @@ The numbers are Ola's defaults: `@MinNumberOfPages = 1000`,
 list that's possible is used, normally a reorganize. In High, it rebuilds online if
 possible, offline otherwise.
 
+Where do 5 and 30 come from? Paul Randal wrote them for the SQL Server documentation when
+he worked on the storage engine team at Microsoft. He has said they were a rough starting
+point, not a rule for every index. Jeff Moden went further and questioned whether this
+kind of routine maintenance helps at all. This course takes the same question to the demo
+tables.
+
 **Page density isn't in this picture.** It isn't even calculated: the scan mode is
 `LIMITED`, which returns `NULL` for density (lesson 02).
 

@@ -4,6 +4,10 @@ A course for junior DBAs, built on the demo scripts in this repo and the video
 [Fragmentation: What The DMV Says vs. What It Costs](https://www.youtube.com/watch?v=GRFTr1_AmFE)
 by Erik Darling Data.
 
+It also stands on the work of Paul Randal, who wrote the 5% and 30% fragmentation
+thresholds most maintenance jobs use, and Jeff Moden, who questioned whether index
+maintenance based on those numbers helps at all.
+
 By the end you will know:
 
 - how SQL Server stores an index on disk and in memory;

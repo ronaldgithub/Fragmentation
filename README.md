@@ -80,8 +80,13 @@ elapsed time.
 
 ## Credits
 
-The demo and the video are by [Erik Darling Data](https://erikdarling.com/). The course
-and the logging procedure build on that work.
+- The demo and the video are by [Erik Darling Data](https://erikdarling.com/). The course
+  and the logging procedure build on that work.
+- [Paul Randal](https://www.sqlskills.com/blogs/paul/) wrote the 5% and 30% fragmentation
+  thresholds that most maintenance jobs, including Ola Hallengren's defaults, still use.
+  He has said himself that they were meant as a starting point, not a rule.
+- Jeff Moden questioned whether that kind of routine index maintenance helps at all, and
+  showed that it can make things worse.
 
 ## License
 
