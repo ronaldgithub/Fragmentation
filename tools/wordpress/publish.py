@@ -49,6 +49,8 @@ GITHUB = "https://github.com/ronaldgithub/Fragmentation"
 CATEGORY = "Fragmentation course"
 OVERVIEW_SLUG = "fragmentation-step-by-step"
 FIRST_DATE = datetime.datetime(2026, 12, 14, 9, 0, 0)
+# featured image of the overview page; a lesson uses its own first figure
+OVERVIEW_IMAGE = "02-two-kinds-of-fragmentation_fig_4"
 
 EDGE = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -201,8 +203,11 @@ def wrap_lesson(html, n, overview_url):
     return head + html + foot
 
 
-def wrap_overview(html):
+def wrap_overview(html, media):
+    url = media[OVERVIEW_IMAGE][0]
     head = (
+        f'<p><a href="{url}"><img src="{url}" alt="The four demo tables: in order or not, '
+        f'full or not" style="max-width:100%;height:auto"></a></p>'
         f'<p><strong>Everything in this course is on GitHub:</strong> '
         f'<a href="{GITHUB}">{GITHUB}</a>. The demo scripts, the SQL from every lesson, '
         f'the <code>dbo.IndexAnalysis</code> procedure and the reports.</p>'
@@ -325,7 +330,7 @@ def main():
         md = (DOCS / "README.md").read_text(encoding="utf-8")
         (out / "overview.html").write_text(
             f'<!doctype html><meta charset="utf-8"><body style="max-width:760px;margin:auto;font-family:sans-serif">'
-            f"<h1>{title_of(md)}</h1>{wrap_overview(convert(md, links, media))}", encoding="utf-8")
+            f"<h1>{title_of(md)}</h1>{wrap_overview(convert(md, links, media), media)}", encoding="utf-8")
         print(f"Dry run: HTML preview in {out}")
         return
 
@@ -373,9 +378,13 @@ def main():
     # 3. the real content, with all links known
     for i, f in enumerate(files, 1):
         html = wrap_lesson(convert(f.read_text(encoding="utf-8"), links, media), i, page["link"])
-        wp.call("POST", f"posts/{state['posts'][f.name]}", json={"content": html})
+        first = sorted(s for s in pngs if s.startswith(f.stem + "_fig_"))[0]
+        wp.call("POST", f"posts/{state['posts'][f.name]}",
+                json={"content": html, "featured_media": state["media"][first]["id"]})
         print(f"  {links[f.name]}")
-    wp.call("POST", f"pages/{page['id']}", json={"content": wrap_overview(convert(md, links, media))})
+    wp.call("POST", f"pages/{page['id']}",
+            json={"content": wrap_overview(convert(md, links, media), media),
+                  "featured_media": state["media"][OVERVIEW_IMAGE]["id"]})
     print(f"Overview: {page['link']}")
 
 
