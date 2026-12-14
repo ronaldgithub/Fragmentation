@@ -1,0 +1,54 @@
+<svg width="1200" height="627" viewBox="0 0 1200 627" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+<title id="t">Fragmentation, Step by Step: the four demo tables in a 2 x 2 grid</title>
+<!-- Link preview image (Open Graph) for the course overview page: figure 2.4 redrawn
+     at exactly 1200 x 627 with big text. Rendered at scale 1, so nothing resizes it. -->
+<defs>
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; fill: #1b2230; }
+    .mono { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; }
+    .name { font-size: 32px; font-weight: 700; }
+    .num { font-size: 21px; fill: #3a4252; }
+    .verdict { font-size: 25px; font-weight: 700; }
+    .hd { font-size: 21px; font-weight: 700; fill: #5d6676; letter-spacing: .5px; }
+  </style>
+</defs>
+
+<rect width="1200" height="627" fill="#ffffff"/>
+<rect width="1200" height="8" fill="#2f6bd8"/>
+
+<text x="50" y="58" font-size="19" font-weight="700" letter-spacing="2.2" style="fill:#2f6bd8">FREE COURSE FOR JUNIOR DBAs · 13 LESSONS</text>
+<text x="50" y="112" font-size="50" font-weight="800">Fragmentation, Step by Step</text>
+<text x="1150" y="112" text-anchor="end" font-size="22" style="fill:#5d6676">dbaronald.nl</text>
+
+<!-- column and row headers -->
+<text x="432" y="166" text-anchor="middle" class="hd">pages in order</text>
+<text x="912" y="166" text-anchor="middle" class="hd">pages out of order</text>
+<text x="112" y="278" text-anchor="middle" class="hd">pages</text>
+<text x="112" y="304" text-anchor="middle" class="hd">full</text>
+<text x="112" y="483" text-anchor="middle" class="hd">pages</text>
+<text x="112" y="509" text-anchor="middle" class="hd">⅔ full</text>
+
+<!-- clean -->
+<rect x="200" y="186" width="464" height="196" rx="14" fill="#d5f0e3" stroke="#19885d" stroke-width="2.5"/>
+<text x="432" y="240" text-anchor="middle" class="mono name">clean</text>
+<text x="432" y="284" text-anchor="middle" class="mono num">frag 0% · density 97%</text>
+<text x="432" y="342" text-anchor="middle" class="verdict" style="fill:#19885d">nothing to fix</text>
+
+<!-- out_of_order -->
+<rect x="680" y="186" width="464" height="196" rx="14" fill="#fbe9c8" stroke="#c77b0a" stroke-width="2.5"/>
+<text x="912" y="240" text-anchor="middle" class="mono name">out_of_order</text>
+<text x="912" y="284" text-anchor="middle" class="mono num">frag 100% · density 97%</text>
+<text x="912" y="342" text-anchor="middle" class="verdict" style="fill:#b06a00">looks worst, costs nothing</text>
+
+<!-- empty_space -->
+<rect x="200" y="396" width="464" height="196" rx="14" fill="#fbe9c8" stroke="#c77b0a" stroke-width="2.5"/>
+<text x="432" y="450" text-anchor="middle" class="mono name">empty_space</text>
+<text x="432" y="494" text-anchor="middle" class="mono num">frag 0% · density 67%</text>
+<text x="432" y="552" text-anchor="middle" class="verdict" style="fill:#b06a00">looks perfect, wastes 455 MB</text>
+
+<!-- random_order -->
+<rect x="680" y="396" width="464" height="196" rx="14" fill="#f8dcd9" stroke="#c9362e" stroke-width="2.5"/>
+<text x="912" y="450" text-anchor="middle" class="mono name">random_order</text>
+<text x="912" y="494" text-anchor="middle" class="mono num">frag 99% · density 67%</text>
+<text x="912" y="552" text-anchor="middle" class="verdict" style="fill:#c9362e">both problems</text>
+</svg>

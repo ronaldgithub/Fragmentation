@@ -51,6 +51,10 @@ OVERVIEW_SLUG = "fragmentation-step-by-step"
 FIRST_DATE = datetime.datetime(2026, 12, 14, 9, 0, 0)
 # featured image of the overview page; a lesson uses its own first figure
 OVERVIEW_IMAGE = "02-two-kinds-of-fragmentation_fig_4"
+# link preview (og:image) of the overview page: 1200 x 627 with big text, because
+# LinkedIn shows previews about 550 px wide and a figure becomes unreadable.
+# Rendered at exactly 1200 x 627 (scale 1): any resizing on the way makes it blurry.
+SOCIAL_CARD = HERE / "linkedin-card-grid.svg"
 
 EDGE = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -96,7 +100,7 @@ def edge():
     raise SystemExit("Microsoft Edge not found; it's needed to render the PNGs.")
 
 
-def render_png(svg_path, png_path):
+def render_png(svg_path, png_path, scale=2):
     svg = svg_path.read_text(encoding="utf-8")
     w = int(re.search(r'<svg width="(\d+)"', svg).group(1))
     h = int(re.search(r'<svg width="\d+" height="(\d+)"', svg).group(1))
@@ -112,7 +116,7 @@ def render_png(svg_path, png_path):
         )
         subprocess.run(
             [edge(), "--headless=new", "--disable-gpu", "--hide-scrollbars",
-             f"--user-data-dir={tmp}\\profile", "--force-device-scale-factor=2",
+             f"--user-data-dir={tmp}\\profile", f"--force-device-scale-factor={scale}",
              f"--window-size={w},{h}", f"--screenshot={png_path}", page.as_uri()],
             check=True, capture_output=True,
         )
@@ -124,12 +128,12 @@ def render_all():
     out = BUILD / "png"
     out.mkdir(parents=True, exist_ok=True)
     pngs = {}
-    for svg in sorted(FIGS.glob("*.svg")):
+    for svg in sorted(FIGS.glob("*.svg")) + [SOCIAL_CARD]:
         png = out / (svg.stem + ".png")
         stamp = png.with_suffix(".sha1")
         digest = hashlib.sha1(svg.read_bytes()).hexdigest()
         if not (png.exists() and stamp.exists() and stamp.read_text() == digest):
-            render_png(svg, png)
+            render_png(svg, png, 1 if svg == SOCIAL_CARD else 2)
             stamp.write_text(digest)
         pngs[svg.stem] = png
     return pngs
@@ -345,7 +349,8 @@ def main():
         digest = hashlib.sha1(png.read_bytes()).hexdigest()
         known = state["media"].get(stem)
         if not (known and known["sha1"] == digest and wp.exists("media", known["id"])):
-            mid, url = wp.upload(png, alts.get(stem, stem))
+            alt = alts.get(stem, "Fragmentation, Step by Step: a free course for junior DBAs")
+            mid, url = wp.upload(png, alt)
             known = state["media"][stem] = {"id": mid, "url": url, "sha1": digest}
             save_state(state)
             print(f"  uploaded {png.name}")
@@ -371,6 +376,7 @@ def main():
     state["overview"] = page["id"]
     save_state(state)
 
+    card = state["media"][SOCIAL_CARD.stem]
     links = {"README.md": page["link"]}
     for f in files:
         links[f.name] = wp.call("GET", f"posts/{state['posts'][f.name]}")["link"]
@@ -384,7 +390,16 @@ def main():
         print(f"  {links[f.name]}")
     wp.call("POST", f"pages/{page['id']}",
             json={"content": wrap_overview(convert(md, links, media), media),
-                  "featured_media": state["media"][OVERVIEW_IMAGE]["id"]})
+                  "featured_media": state["media"][OVERVIEW_IMAGE]["id"],
+                  "meta": {
+                      "_yoast_wpseo_title": title_of(md),
+                      "_yoast_wpseo_opengraph-title": title_of(md),
+                      "_yoast_wpseo_twitter-title": title_of(md),
+                      "_yoast_wpseo_opengraph-image": card["url"],
+                      "_yoast_wpseo_opengraph-image-id": str(card["id"]),
+                      "_yoast_wpseo_twitter-image": card["url"],
+                      "_yoast_wpseo_twitter-image-id": str(card["id"]),
+                  }})
     print(f"Overview: {page['link']}")
 
 
