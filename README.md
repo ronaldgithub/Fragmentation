@@ -5,6 +5,8 @@ fragmentation with what it actually costs in disk reads, CPU time and memory.
 
 **Video:** [Watch the demo on YouTube](https://www.youtube.com/watch?v=GRFTr1_AmFE)
 
+**Course:** [Fragmentation, Step by Step on dbaronald.nl](https://dbaronald.nl/fragmentation-step-by-step/)
+
 ## What's in here
 
 | File | Purpose |
@@ -37,7 +39,8 @@ Helper procedures created by the setup:
 
 [docs/](docs/README.md) walks through the demo step by step, with drawings, in 13 lessons:
 from pages and B-trees, through every part of the demo, to logging better index
-information to Ola Hallengren's `dbo.CommandLog`.
+information to Ola Hallengren's `dbo.CommandLog`. You can also read it as a series of posts on
+[dbaronald.nl](https://dbaronald.nl/fragmentation-step-by-step/).
 
 | File | Purpose |
 | --- | --- |
