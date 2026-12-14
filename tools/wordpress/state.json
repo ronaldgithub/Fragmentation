@@ -1,0 +1,215 @@
+{
+  "media": {
+    "01-pages-extents-btree_fig_1": {
+      "id": 901,
+      "sha1": "e6bb9f8bb01ec57e76494487da16edff7aeb6ac0",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/01-pages-extents-btree_fig_1.png"
+    },
+    "01-pages-extents-btree_fig_2": {
+      "id": 902,
+      "sha1": "4e0f3978ee46bc94ed760d6cd531ade7027a2e5a",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/01-pages-extents-btree_fig_2.png"
+    },
+    "01-pages-extents-btree_fig_3": {
+      "id": 903,
+      "sha1": "94fe3e5049ecc4ba3bc1d8a81d371815cb073b67",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/01-pages-extents-btree_fig_3.png"
+    },
+    "01-pages-extents-btree_fig_4": {
+      "id": 904,
+      "sha1": "4dda22846c35f778dbb170ea0147a47e6257664b",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/01-pages-extents-btree_fig_4.png"
+    },
+    "01-pages-extents-btree_fig_5": {
+      "id": 905,
+      "sha1": "cd6637da339511082a1c5421a4d84d0e35be7aa4",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/01-pages-extents-btree_fig_5.png"
+    },
+    "02-two-kinds-of-fragmentation_fig_1": {
+      "id": 906,
+      "sha1": "abece322d9d3f7146538bdbe66f330d10611144b",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/02-two-kinds-of-fragmentation_fig_1.png"
+    },
+    "02-two-kinds-of-fragmentation_fig_2": {
+      "id": 907,
+      "sha1": "4cb02521e5c20f69665be25f6503f1f82191c830",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/02-two-kinds-of-fragmentation_fig_2.png"
+    },
+    "02-two-kinds-of-fragmentation_fig_3": {
+      "id": 908,
+      "sha1": "62255e1ce1aef4765d741945ae262e04bdd54606",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/02-two-kinds-of-fragmentation_fig_3.png"
+    },
+    "02-two-kinds-of-fragmentation_fig_4": {
+      "id": 909,
+      "sha1": "10519dae65d5027a9395c63828c7da45c426a33b",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/02-two-kinds-of-fragmentation_fig_4.png"
+    },
+    "03-how-the-setup-breaks-tables_fig_1": {
+      "id": 910,
+      "sha1": "0084f77c43fff8fd0737852e7f99671cbb691c39",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/03-how-the-setup-breaks-tables_fig_1.png"
+    },
+    "03-how-the-setup-breaks-tables_fig_2": {
+      "id": 911,
+      "sha1": "75f6dd44bb926fe2578c934d0eb0884bf184a28b",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/03-how-the-setup-breaks-tables_fig_2.png"
+    },
+    "03-how-the-setup-breaks-tables_fig_3": {
+      "id": 912,
+      "sha1": "6e11ad8346a30a99f618bf5c7950a78b305d5fb6",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/03-how-the-setup-breaks-tables_fig_3.png"
+    },
+    "03-how-the-setup-breaks-tables_fig_4": {
+      "id": 913,
+      "sha1": "7e2c3b93b04c8485a1c31cdc68a6fcbe74d032a0",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/03-how-the-setup-breaks-tables_fig_4.png"
+    },
+    "03-how-the-setup-breaks-tables_fig_5": {
+      "id": 914,
+      "sha1": "c10ba4994341c816acc316f2ede466dd9bb0af3b",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/03-how-the-setup-breaks-tables_fig_5.png"
+    },
+    "03-how-the-setup-breaks-tables_fig_6": {
+      "id": 915,
+      "sha1": "011c4db9af0649a0472d69df6d2e6ed54050704b",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/03-how-the-setup-breaks-tables_fig_6.png"
+    },
+    "03-how-the-setup-breaks-tables_fig_7": {
+      "id": 916,
+      "sha1": "3b854b5108aae829101faa060e39b3efaa751a19",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/03-how-the-setup-breaks-tables_fig_7.png"
+    },
+    "04-what-the-dmv-says_fig_1": {
+      "id": 917,
+      "sha1": "65a51bfe525feb096843e100eda9f6586a2eee47",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/04-what-the-dmv-says_fig_1.png"
+    },
+    "04-what-the-dmv-says_fig_2": {
+      "id": 918,
+      "sha1": "b982f47dc3bbe74a27cac343bca416ed7a2d85e6",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/04-what-the-dmv-says_fig_2.png"
+    },
+    "05-cost-from-disk_fig_1": {
+      "id": 919,
+      "sha1": "c8520bb8a115a189a019aa466236ee91e463036c",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/05-cost-from-disk_fig_1.png"
+    },
+    "05-cost-from-disk_fig_2": {
+      "id": 920,
+      "sha1": "9febdd7ec11031205ad0d98d17bdd1f830589e71",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/05-cost-from-disk_fig_2.png"
+    },
+    "05-cost-from-disk_fig_3": {
+      "id": 921,
+      "sha1": "397ef02929ea885dce473b3845d7bdd82f1d7a4d",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/05-cost-from-disk_fig_3.png"
+    },
+    "06-distance-to-next-page_fig_1": {
+      "id": 922,
+      "sha1": "fbfa07d19a92d3aea3a8e970e104b49eda6f8c8b",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/06-distance-to-next-page_fig_1.png"
+    },
+    "06-distance-to-next-page_fig_2": {
+      "id": 923,
+      "sha1": "cbb25467b8bb48a429a196ff602618def5ac31b2",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/06-distance-to-next-page_fig_2.png"
+    },
+    "06-distance-to-next-page_fig_3": {
+      "id": 924,
+      "sha1": "0c4ee2eccd6bab2b6d1eef51afccbbd4bf9bff4c",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/06-distance-to-next-page_fig_3.png"
+    },
+    "07-allocation-order-scans_fig_1": {
+      "id": 925,
+      "sha1": "f488b06f5917b81a0c1f6ce5c36f578d9a0ecb34",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/07-allocation-order-scans_fig_1.png"
+    },
+    "08-cost-in-memory_fig_1": {
+      "id": 926,
+      "sha1": "381575b7ec938c4ab9e06d973c8aab6b399bd6fe",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/08-cost-in-memory_fig_1.png"
+    },
+    "08-cost-in-memory_fig_2": {
+      "id": 927,
+      "sha1": "edf0734f087d7a9b4e62ff454c0994ca6d63f43e",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/08-cost-in-memory_fig_2.png"
+    },
+    "08-cost-in-memory_fig_3": {
+      "id": 928,
+      "sha1": "c347d8f8c13567e0ebe36c32407157fb7911f030",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/08-cost-in-memory_fig_3.png"
+    },
+    "09-page-compression_fig_1": {
+      "id": 929,
+      "sha1": "2b0aa85980de4a087f720c3c3076a35e6b7d8c1a",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/09-page-compression_fig_1.png"
+    },
+    "09-page-compression_fig_2": {
+      "id": 930,
+      "sha1": "e02ea6a98f178f580defcc07c83577fc3549fbbc",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/09-page-compression_fig_2.png"
+    },
+    "10-what-to-do-in-real-life_fig_1": {
+      "id": 931,
+      "sha1": "7d38604c3f25876a3b41a46535d55817afa09b32",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/10-what-to-do-in-real-life_fig_1.png"
+    },
+    "10-what-to-do-in-real-life_fig_2": {
+      "id": 932,
+      "sha1": "9012710bd2af765f1e950190988280a16b10f0bc",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/10-what-to-do-in-real-life_fig_2.png"
+    },
+    "11-commandlog-basics_fig_1": {
+      "id": 933,
+      "sha1": "416cee43697305f252f640f64a0a49686cd39840",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/11-commandlog-basics_fig_1.png"
+    },
+    "12-index-analysis-procedure_fig_1": {
+      "id": 934,
+      "sha1": "ad841cef4b4c3b09dd958bcc64ef8c89ffcdc50a",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/12-index-analysis-procedure_fig_1.png"
+    },
+    "12-index-analysis-procedure_fig_2": {
+      "id": 935,
+      "sha1": "51ca26180c7be246a0275b5f109b7ccbe11d6f4f",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/12-index-analysis-procedure_fig_2.png"
+    },
+    "13-reporting-on-commandlog_fig_1": {
+      "id": 936,
+      "sha1": "0dbf10a2d5262479cb067cefc9b5bade4b8ae1f8",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/13-reporting-on-commandlog_fig_1.png"
+    },
+    "13-reporting-on-commandlog_fig_2": {
+      "id": 937,
+      "sha1": "5e4cd03f9a1931b68824733868f08eb7b58c35ed",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/13-reporting-on-commandlog_fig_2.png"
+    },
+    "13-reporting-on-commandlog_fig_3": {
+      "id": 938,
+      "sha1": "ac442028d025d22dbd0e21a9ee79aefb2ef216dc",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/13-reporting-on-commandlog_fig_3.png"
+    },
+    "13-reporting-on-commandlog_fig_4": {
+      "id": 939,
+      "sha1": "d56bc400e444d41ad9df35649c0c91c85d0df424",
+      "url": "https://dbaronald.nl/wp-content/uploads/2026/12/13-reporting-on-commandlog_fig_4.png"
+    }
+  },
+  "overview": 953,
+  "posts": {
+    "01-pages-extents-btree.md": 940,
+    "02-two-kinds-of-fragmentation.md": 941,
+    "03-how-the-setup-breaks-tables.md": 942,
+    "04-what-the-dmv-says.md": 943,
+    "05-cost-from-disk.md": 944,
+    "06-distance-to-next-page.md": 945,
+    "07-allocation-order-scans.md": 946,
+    "08-cost-in-memory.md": 947,
+    "09-page-compression.md": 948,
+    "10-what-to-do-in-real-life.md": 949,
+    "11-commandlog-basics.md": 950,
+    "12-index-analysis-procedure.md": 951,
+    "13-reporting-on-commandlog.md": 952
+  }
+}
